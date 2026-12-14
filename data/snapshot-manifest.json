@@ -1,12 +1,12 @@
 {
-  "records": 1571,
-  "parts": 73,
-  "base64_chars": 253464,
+  "records": 1654,
+  "parts": 83,
+  "base64_chars": 288988,
   "agencies": {
     "CIA": 14,
     "NDC": 30,
     "NARA": 11,
-    "FBI": 995,
-    "PURSUE": 521
+    "PURSUE": 602,
+    "FBI": 997
   }
 }
