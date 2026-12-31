@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Sans, IBM_Plex_Serif } from 'next/font/google';
+import { IBM_Plex_Sans, Libre_Baskerville } from 'next/font/google';
 import Link from 'next/link';
 import { isReadOnly } from '@/lib/mode';
+import { BrandStamp } from '@/components/BrandStamp';
 import './globals.css';
 
 const sans = IBM_Plex_Sans({
@@ -10,14 +11,14 @@ const sans = IBM_Plex_Sans({
   variable: '--font-sans',
 });
 
-const display = IBM_Plex_Serif({
+const display = Libre_Baskerville({
   subsets: ['latin'],
-  weight: ['400', '600', '700'],
+  weight: ['400', '700'],
   variable: '--font-display',
 });
 
 export const metadata: Metadata = {
-  title: 'Declassified — Public Release Feed',
+  title: 'Declassified | Public Release Feed',
   description:
     'Continuous visual feed of U.S. declassified and public-release records from official sources.',
 };
@@ -32,45 +33,48 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${sans.variable} ${display.variable}`}>
       <body className="font-sans antialiased">
-        <header className="border-b border-ink-800/80 bg-ink-950/70 backdrop-blur sticky top-0 z-40">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-            <Link href="/" className="group">
-              <div className="font-display text-xl font-bold tracking-tight text-ink-50">
-                Declassified
-              </div>
-              <div className="stamp text-ink-400 group-hover:text-ink-300">
-                U.S. public release feed
-              </div>
+        <header className="sticky top-0 z-40 border-b border-rule bg-paper-50/90 backdrop-blur">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:py-3">
+            <Link href="/" className="group flex items-center gap-3">
+              <BrandStamp size={40} className="shrink-0" />
+              <span className="flex flex-col leading-tight">
+                <span className="font-display text-lg font-bold tracking-wide text-navy sm:text-2xl">
+                  Declassified
+                </span>
+                <span className="stamp text-[0.6rem] text-navy-500 group-hover:text-navy sm:text-[0.65rem]">
+                  Official sources feed
+                </span>
+              </span>
             </Link>
-            <nav className="flex items-center gap-3 text-sm">
+            <nav className="flex items-center gap-1 text-sm sm:gap-2">
               <Link
                 href="/"
-                className="rounded-md px-3 py-1.5 text-ink-200 hover:bg-ink-800 hover:text-white"
+                className="rounded-md px-3 py-2 font-medium text-navy hover:bg-paper-200"
               >
                 Feed
+              </Link>
+              <Link
+                href="/#latest"
+                className="hidden rounded-md px-3 py-2 font-medium text-navy hover:bg-paper-200 sm:inline-block"
+              >
+                Latest drops
               </Link>
               {!readOnly && (
                 <Link
                   href="/drafts"
-                  className="rounded-md px-3 py-1.5 text-ink-200 hover:bg-ink-800 hover:text-white"
+                  className="rounded-md px-3 py-2 font-medium text-navy hover:bg-paper-200"
                 >
                   Draft queue
                 </Link>
               )}
-              <a
-                href="https://github.com/TkFlux/declassified"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-md border border-ink-700 px-3 py-1.5 text-ink-300 hover:border-ink-500 hover:text-white"
-              >
-                GitHub
-              </a>
             </nav>
           </div>
+          <div className="h-[3px] border-b border-navy/70 bg-paper-50" aria-hidden />
         </header>
-        <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
-        <footer className="mx-auto max-w-6xl px-4 pb-10 pt-4 text-xs text-ink-400">
-          Metadata and links only — no bulk PDF downloads. Official sources
+        <main className="mx-auto max-w-6xl px-3 py-4 sm:px-4 sm:py-6">{children}</main>
+        <footer className="mx-auto max-w-6xl px-4 pb-10 pt-4 text-xs text-[#5d6470]">
+          <div className="rule-double mb-3 opacity-60" aria-hidden />
+          Metadata and links only, no bulk PDF downloads. Official sources
           only. Not affiliated with the U.S. government.
         </footer>
       </body>

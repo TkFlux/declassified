@@ -2,52 +2,32 @@
 
 import { useState } from 'react';
 import { AgencyBadge } from './AgencyBadge';
+import { DocPreview } from './DocPreview';
+import { formatDate } from './format';
+import type { FeedRecord } from '@/lib/feed-query';
 
-export type RecordCardData = {
-  id: string;
-  title: string;
-  summary: string;
-  agency: string;
-  source: string;
-  source_url: string;
-  download_url: string | null;
-  thumbnail_url: string | null;
-  published_at: string | null;
-  collected_at: string;
-};
+export type RecordCardData = FeedRecord;
 
-function formatDate(iso: string | null): string {
-  if (!iso) return 'Date unknown';
-  try {
-    return new Date(iso).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      timeZone: 'America/Chicago',
-    });
-  } catch {
-    return iso;
-  }
-}
-
-function pursueStamp(sourceUrl: string): string {
-  if (/dvidshub\.net\/video\//.test(sourceUrl)) return 'PURSUE · UAP video';
-  if (/dvidshub\.net\/audio\//.test(sourceUrl)) return 'PURSUE · UAP audio';
-  return 'PURSUE · UAP record';
+function pursueLabel(sourceUrl: string): string {
+  if (/dvidshub\.net\/video\//.test(sourceUrl)) return 'PURSUE video';
+  if (/dvidshub\.net\/audio\//.test(sourceUrl)) return 'PURSUE audio';
+  return 'PURSUE record';
 }
 
 export function RecordCard({
   record,
   onDrafted,
   draftsEnabled = true,
+  badge,
 }: {
   record: RecordCardData;
   onDrafted?: () => void;
   draftsEnabled?: boolean;
+  /** Optional small note, e.g. "Final" for a lone final part. */
+  badge?: string;
 }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
-  const [imgFailed, setImgFailed] = useState(false);
   const isPursue = record.agency === 'PURSUE';
   const hasFile = Boolean(record.download_url);
   const official = record.download_url || record.source_url;
@@ -74,46 +54,35 @@ export function RecordCard({
   }
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-ink-800 bg-ink-950/80 shadow-lg shadow-black/20 transition hover:border-ink-600">
-      {record.thumbnail_url && !imgFailed ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={record.thumbnail_url}
-          alt=""
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          onError={() => setImgFailed(true)}
-          className="h-36 w-full object-cover opacity-90"
-        />
-      ) : (
-        <div
-          className={`flex h-28 items-end bg-gradient-to-br px-4 pb-3 ${
-            isPursue ? 'from-lime-950 via-ink-900 to-ink-950' : 'from-ink-800 to-ink-950'
-          }`}
-        >
-          <span className="stamp text-ink-400">
-            {isPursue ? pursueStamp(record.source_url) : 'Public record'}
-          </span>
-        </div>
-      )}
-      <div className="flex flex-1 flex-col gap-3 p-4">
+    <article className="flex flex-col overflow-hidden rounded-lg border border-rule bg-paper-50 shadow-card transition hover:border-rule-strong">
+      <DocPreview
+        thumbnail={record.thumbnail_url}
+        agency={record.agency}
+        label={isPursue ? pursueLabel(record.source_url) : undefined}
+      />
+      <div className="flex flex-1 flex-col gap-2.5 p-4">
         <div className="flex flex-wrap items-center gap-2">
           <AgencyBadge agency={record.agency} />
-          <span className="text-xs text-ink-400">
-            {formatDate(record.published_at || record.collected_at)}
+          {badge && (
+            <span className="stamp rounded-sm border border-rule-strong px-1.5 py-0.5 text-navy-600">
+              {badge}
+            </span>
+          )}
+          <span className="text-xs text-[#5d6470]">
+            {record.published_at ? formatDate(record.published_at) : 'Date unknown'}
           </span>
         </div>
-        <h2 className="font-display text-lg font-semibold leading-snug text-ink-50">
+        <h2 className="font-display text-base font-bold leading-snug text-navy sm:text-lg">
           {record.title}
         </h2>
-        <p className="line-clamp-2 text-sm text-ink-300">{record.summary}</p>
+        <p className="line-clamp-2 text-sm text-[#4b5260]">{record.summary}</p>
 
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
           <a
             href={official}
             target="_blank"
             rel="noreferrer"
-            className="rounded-md bg-ink-100 px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-white"
+            className="inline-flex min-h-[40px] items-center rounded-md bg-navy px-3 py-2 text-xs font-semibold text-paper-50 hover:bg-navy-600"
           >
             {hasFile
               ? 'Official download'
@@ -121,18 +90,28 @@ export function RecordCard({
                 ? 'Official media (DVIDS)'
                 : 'Official source'}
           </a>
+          {hasFile && record.source_url && record.source_url !== record.download_url && (
+            <a
+              href={record.source_url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[40px] items-center rounded-md border border-rule-strong px-3 py-2 text-xs font-semibold text-navy hover:border-navy"
+            >
+              Source page
+            </a>
+          )}
           {draftsEnabled ? (
             <button
               type="button"
               disabled={busy}
               onClick={draftForX}
-              className="rounded-md border border-ink-600 px-3 py-1.5 text-xs font-semibold text-ink-100 hover:border-ink-400 disabled:opacity-50"
+              className="inline-flex min-h-[40px] items-center rounded-md border border-rule-strong px-3 py-2 text-xs font-semibold text-navy hover:border-navy disabled:opacity-50"
             >
               {busy ? 'Drafting…' : 'Draft for X'}
             </button>
           ) : null}
         </div>
-        {msg && <p className="text-xs text-ink-400">{msg}</p>}
+        {msg && <p className="text-xs text-[#5d6470]">{msg}</p>}
       </div>
     </article>
   );
