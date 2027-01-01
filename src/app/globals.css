@@ -3,29 +3,54 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0f1419;
-  --panel: #1a222b;
-  --line: #324251;
-  --text: #e8ecf0;
-  --muted: #a8b8c6;
+  --paper: #f6f1e6;
+  --paper-2: #fbf8f1;
+  --paper-3: #efe7d6;
+  --rule: #ddd2bd;
+  --rule-strong: #c9bca3;
+  --navy: #1d2f4f;
+  --navy-2: #2b4268;
+  --ink: #1f2633;
+  --muted: #5d6470;
 }
 
 html,
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--paper);
+  color: var(--ink);
   min-height: 100%;
 }
 
 body {
+  background-color: var(--paper);
   background-image:
-    radial-gradient(ellipse at top, rgba(90, 118, 144, 0.12), transparent 50%),
-    linear-gradient(180deg, #0f1419 0%, #12181f 100%);
+    radial-gradient(rgba(29, 47, 79, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, #f8f4ea 0%, #f4eee1 100%);
+  background-size: 6px 6px, 100% 100%;
 }
 
 .stamp {
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   font-size: 0.65rem;
   font-weight: 700;
+}
+
+/* Thin double rule used under section headings, like a document header. */
+.rule-double {
+  border-top: 1px solid var(--navy);
+  border-bottom: 1px solid var(--navy);
+  height: 4px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--navy-2);
+  outline-offset: 2px;
 }

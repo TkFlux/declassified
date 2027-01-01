@@ -69,16 +69,16 @@ export default function DraftsPage() {
   if (loaded && readOnly) {
     return (
       <div className="space-y-4">
-        <section className="rounded-xl border border-ink-800 bg-ink-950/60 p-6">
-          <h1 className="font-display text-2xl font-bold text-ink-50">
+        <section className="rounded-xl border border-rule bg-paper-50 p-6">
+          <h1 className="font-display text-2xl font-bold text-navy">
             Page not available
           </h1>
-          <p className="mt-2 text-sm text-ink-300">
+          <p className="mt-2 text-sm text-[#4b5260]">
             This route is for local editing only. Browse the public feed instead.
           </p>
           <Link
             href="/"
-            className="mt-4 inline-block rounded-md bg-ink-100 px-3 py-1.5 text-sm font-semibold text-ink-950 hover:bg-white"
+            className="mt-4 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-semibold text-paper-50 hover:bg-white"
           >
             Back to feed
           </Link>
@@ -89,11 +89,11 @@ export default function DraftsPage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border border-ink-800 bg-ink-950/60 p-4">
-        <h1 className="font-display text-2xl font-bold text-ink-50">
-          Draft for X — approval queue
+      <section className="rounded-xl border border-rule bg-paper-50 p-4">
+        <h1 className="font-display text-2xl font-bold text-navy">
+          Draft for X approval queue
         </h1>
-        <p className="mt-1 text-sm text-ink-300">
+        <p className="mt-1 text-sm text-[#4b5260]">
           Drafts are stored locally for human review. This app never posts to X
           / Twitter. Copy approved text manually if you choose to publish.
         </p>
@@ -105,8 +105,8 @@ export default function DraftsPage() {
               onClick={() => setStatus(s)}
               className={`rounded-md px-3 py-1.5 text-xs font-semibold capitalize ${
                 status === s
-                  ? 'bg-ink-100 text-ink-950'
-                  : 'border border-ink-700 text-ink-200 hover:border-ink-500'
+                  ? 'bg-navy text-paper-50'
+                  : 'border border-rule-strong text-navy hover:border-navy'
               }`}
             >
               {s}
@@ -116,7 +116,7 @@ export default function DraftsPage() {
       </section>
 
       {error && (
-        <div className="rounded-md border border-stamp-red/40 bg-red-950/40 px-3 py-2 text-sm text-red-200">
+        <div className="rounded-md border border-stamp-red/40 bg-[#f8e8e4] px-3 py-2 text-sm text-stamp-red">
           {error}
         </div>
       )}
@@ -125,26 +125,26 @@ export default function DraftsPage() {
         {drafts.map((d) => (
           <article
             key={d.id}
-            className="rounded-xl border border-ink-800 bg-ink-950/80 p-4"
+            className="rounded-xl border border-rule bg-paper-50 p-4"
           >
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <AgencyBadge agency={d.agency} />
-              <span className="stamp rounded border border-ink-700 px-2 py-0.5 text-ink-300">
+              <span className="stamp rounded border border-rule-strong px-2 py-0.5 text-[#4b5260]">
                 {d.status}
               </span>
-              <span className="text-xs text-ink-500">#{d.id}</span>
+              <span className="text-xs text-navy0">#{d.id}</span>
             </div>
-            <h2 className="font-display text-lg font-semibold text-ink-50">
+            <h2 className="font-display text-lg font-semibold text-navy">
               {d.title}
             </h2>
-            <pre className="mt-3 whitespace-pre-wrap rounded-md border border-ink-800 bg-ink-900/80 p-3 text-sm text-ink-100">
+            <pre className="mt-3 whitespace-pre-wrap rounded-md border border-rule bg-paper-100 p-3 text-sm text-navy">
               {d.text}
             </pre>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => void navigator.clipboard.writeText(d.text)}
-                className="rounded-md border border-ink-600 px-3 py-1.5 text-xs font-semibold text-ink-100 hover:border-ink-400"
+                className="rounded-md border border-rule-strong px-3 py-1.5 text-xs font-semibold text-navy hover:border-navy"
               >
                 Copy text
               </button>
@@ -170,7 +170,7 @@ export default function DraftsPage() {
                 href={d.source_url}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-md px-3 py-1.5 text-xs text-ink-300 underline hover:text-white"
+                className="rounded-md px-3 py-1.5 text-xs text-[#4b5260] underline hover:text-navy-600"
               >
                 Source
               </a>
@@ -178,7 +178,7 @@ export default function DraftsPage() {
           </article>
         ))}
         {drafts.length === 0 && loaded && (
-          <p className="text-center text-ink-400">
+          <p className="text-center text-[#5d6470]">
             No drafts in this filter. Use “Draft for X” on a feed card.
           </p>
         )}

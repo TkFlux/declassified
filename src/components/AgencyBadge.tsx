@@ -1,19 +1,25 @@
-const COLORS: Record<string, string> = {
-  NARA: 'bg-sky-900/60 text-sky-200 border-sky-700',
-  NDC: 'bg-indigo-900/60 text-indigo-200 border-indigo-700',
-  FBI: 'bg-amber-900/50 text-amber-100 border-amber-700',
-  CIA: 'bg-emerald-900/50 text-emerald-100 border-emerald-700',
-  STATE: 'bg-rose-900/50 text-rose-100 border-rose-700',
-  PURSUE: 'bg-lime-900/50 text-lime-100 border-lime-700',
-  NSA: 'bg-violet-900/50 text-violet-100 border-violet-700',
-  OTHER: 'bg-ink-800 text-ink-200 border-ink-600',
+const STYLES: Record<string, string> = {
+  FBI: 'border-navy/40 bg-navy-50 text-navy',
+  PURSUE: 'border-[#8a6a2f]/40 bg-[#f3ead3] text-[#6b4f1d]',
+  CIA: 'border-[#2f5d50]/40 bg-[#e4efe9] text-[#234a3f]',
+  NARA: 'border-[#7a3b3b]/35 bg-[#f4e6e1] text-[#6e3333]',
+  NDC: 'border-[#4b4f7a]/35 bg-[#e8e8f2] text-[#3d4068]',
+  OTHER: 'border-rule-strong bg-paper-200 text-navy',
+};
+
+export const AGENCY_NAMES: Record<string, string> = {
+  FBI: 'FBI Vault',
+  PURSUE: 'Dept. of War PURSUE',
+  CIA: 'CIA Reading Room',
+  NARA: 'National Archives',
+  NDC: 'National Declassification Center',
 };
 
 export function AgencyBadge({ agency }: { agency: string }) {
-  const cls = COLORS[agency] || COLORS.OTHER;
+  const cls = STYLES[agency] || STYLES.OTHER;
   return (
     <span
-      className={`stamp inline-flex items-center rounded border px-2 py-0.5 ${cls}`}
+      className={`stamp inline-flex items-center rounded-sm border px-2 py-0.5 ${cls}`}
     >
       {agency}
     </span>
